@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Unified</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#FAF7F2;--dark:#1C1208;--brown:#6B4C2A;--amber:#C8861A;--amber-light:#F5E6C8;--green:#2D5016;--green-light:#E8F0DC;--text:#3A2A14;--muted:#8B7355;--border:#DDD0BB;--white:#FFFFFF;--red:#8B2020}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+.header{background:var(--dark);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--amber)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 28px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:38px;height:38px;background:var(--amber);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-text h1{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff}
+.logo-text span{font-size:11px;color:#AAA;letter-spacing:2px;text-transform:uppercase}
+.nav{display:flex;gap:4px}
+.nav-btn{background:none;border:none;color:#CCC;padding:8px 14px;border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:500;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.nav-btn:hover{background:rgba(255,255,255,0.1);color:#fff}
+.nav-btn.active{background:var(--amber);color:var(--dark);font-weight:600}
+.main{padding:28px}
+.page{display:none}.page.active{display:block}
+.home-hero{background:var(--dark);border-radius:16px;padding:40px;margin-bottom:28px}
+.home-hero h2{font-family:'Playfair Display',serif;font-size:32px;color:#fff;margin-bottom:8px}
+.home-hero p{color:#AAA;font-size:15px;margin-bottom:24px}
+.hero-stats{display:flex;gap:32px}
+.hero-stat .num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--amber)}
+.hero-stat .lbl{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1.5px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--white);border-radius:12px;padding:20px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+.stat-card:hover{border-color:var(--amber);transform:translateY(-2px)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.stat-card.s1::before{background:var(--amber)}.stat-card.s2::before{background:var(--green)}.stat-card.s3::before{background:var(--brown)}.stat-card.s4::before{background:var(--red)}
+.sc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
+.stat-card.s1 .sc-icon{background:var(--amber-light);color:var(--amber)}.stat-card.s2 .sc-icon{background:var(--green-light);color:var(--green)}.stat-card.s3 .sc-icon{background:#F0E6D8;color:var(--brown)}.stat-card.s4 .sc-icon{background:#F5E0E0;color:var(--red)}
+.sc-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--dark)}
+.sc-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.sc-sub{font-size:12px;color:var(--muted);margin-top:8px}
+.section{background:var(--white);border-radius:14px;border:1px solid var(--border);overflow:hidden;margin-bottom:24px}
+.section-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.section-header h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--dark)}
+.search-bar{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--border);background:var(--cream)}
+.search-bar input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;background:#fff;outline:none}
+.search-bar input:focus{border-color:var(--amber)}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--cream)}
+th{padding:12px 20px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
+td{padding:14px 20px;border-bottom:1px solid #F0EBE0;font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAF5EC}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-amber{background:var(--amber-light);color:#8B5A00}.badge-green{background:var(--green-light);color:var(--green)}.badge-brown{background:#F0E6D8;color:var(--brown)}.badge-red{background:#F5E0E0;color:var(--red)}
+.btn{padding:10px 22px;border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--amber);color:var(--dark)}.btn-primary:hover{background:#B8760A}
+.btn-ghost{background:none;border:1.5px solid var(--border);color:var(--muted)}.btn-ghost:hover{border-color:var(--brown);color:var(--brown)}
+.btn-danger{background:#F5E0E0;color:var(--red);border:1.5px solid #E8C0C0}
+.btn-sm{padding:6px 14px;font-size:13px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px}
+.form-group input,.form-group select{padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--dark);background:var(--cream);outline:none;transition:border-color 0.2s}
+.form-group input:focus{border-color:var(--amber)}
+.form-actions{padding:0 24px 24px;display:flex;gap:10px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,18,8,0.6);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:520px;max-height:90vh;overflow-y:auto}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--dark)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px}
+.notif{position:fixed;bottom:24px;right:24px;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:500;z-index:300;display:none;align-items:center;gap:10px}
+.notif.success{background:#2D5016;color:#E8F0DC;display:flex}
+.notif.error{background:var(--red);color:#F5E0E0;display:flex}
+.avatar{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.av-amber{background:var(--amber-light);color:#8B5A00}.av-green{background:var(--green-light);color:var(--green)}.av-brown{background:#F0E6D8;color:var(--brown)}
+.td-flex{display:flex;align-items:center;gap:10px}
+.action-row{display:flex;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div class="logo-text">
+        <h1>Biblioteca Unified</h1>
+        <span>Sistema de Gestión Académica</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showPage('home')" id="nb-home"><i class="ti ti-home"></i> Inicio</button>
+      <button class="nav-btn" onclick="showPage('estudiantes')" id="nb-estudiantes"><i class="ti ti-users"></i> Estudiantes</button>
+      <button class="nav-btn" onclick="showPage('profesores')" id="nb-profesores"><i class="ti ti-user-star"></i> Profesores</button>
+      <button class="nav-btn" onclick="showPage('carreras')" id="nb-carreras"><i class="ti ti-school"></i> Carreras</button>
+      <button class="nav-btn" onclick="showPage('materias')" id="nb-materias"><i class="ti ti-book"></i> Materias</button>
+    </nav>
+  </div>
+</div>
+
+<div class="main">
+
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <h2>Bienvenido al Sistema Unificado</h2>
+    <p>Gestiona estudiantes, profesores, carreras y materias desde un solo lugar.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="hs-est">—</div><div class="lbl">Estudiantes</div></div>
+      <div class="hero-stat"><div class="num" id="hs-prof">—</div><div class="lbl">Profesores</div></div>
+      <div class="hero-stat"><div class="num" id="hs-carr">—</div><div class="lbl">Carreras</div></div>
+      <div class="hero-stat"><div class="num" id="hs-mat">—</div><div class="lbl">Materias</div></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card s1" onclick="showPage('estudiantes')"><div class="sc-icon"><i class="ti ti-users"></i></div><div class="sc-num" id="sc-est">—</div><div class="sc-label">Estudiantes</div><div class="sc-sub">Ver listado →</div></div>
+    <div class="stat-card s2" onclick="showPage('profesores')"><div class="sc-icon"><i class="ti ti-user-star"></i></div><div class="sc-num" id="sc-prof">—</div><div class="sc-label">Profesores</div><div class="sc-sub">Ver listado →</div></div>
+    <div class="stat-card s3" onclick="showPage('carreras')"><div class="sc-icon"><i class="ti ti-school"></i></div><div class="sc-num" id="sc-carr">—</div><div class="sc-label">Carreras</div><div class="sc-sub">Ver listado →</div></div>
+    <div class="stat-card s4" onclick="showPage('materias')"><div class="sc-icon"><i class="ti ti-book"></i></div><div class="sc-num" id="sc-mat">—</div><div class="sc-label">Materias</div><div class="sc-sub">Ver listado →</div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><h3>Estado de la API</h3><span id="api-status">⏳ Conectando...</span></div>
+    <div style="padding:24px;font-size:14px;color:var(--muted);line-height:2">
+      <p>📡 <strong>Base URL:</strong> <code style="background:var(--cream);padding:2px 8px;border-radius:4px">http://127.0.0.1:8000/api/</code></p>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-estudiantes">
+  <div class="section">
+    <div class="section-header"><h3><i class="ti ti-users" style="color:var(--amber);margin-right:8px"></i>Estudiantes</h3><button class="btn btn-primary btn-sm" onclick="openModal('estudiante')"><i class="ti ti-plus"></i> Nuevo</button></div>
+    <div class="search-bar"><input type="text" placeholder="Buscar estudiante..." oninput="filterTable('tbl-estudiantes',this.value)"/></div>
+    <div style="overflow-x:auto"><table id="tbl-estudiantes"><thead><tr><th>Nombre</th><th>Cédula</th><th>Correo</th><th>Carrera</th><th>Acciones</th></tr></thead><tbody id="tbody-estudiantes"><tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted)">Cargando...</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-profesores">
+  <div class="section">
+    <div class="section-header"><h3><i class="ti ti-user-star" style="color:var(--green);margin-right:8px"></i>Profesores</h3><button class="btn btn-primary btn-sm" onclick="openModal('profesor')"><i class="ti ti-plus"></i> Nuevo</button></div>
+    <div class="search-bar"><input type="text" placeholder="Buscar profesor..." oninput="filterTable('tbl-profesores',this.value)"/></div>
+    <div style="overflow-x:auto"><table id="tbl-profesores"><thead><tr><th>Nombre</th><th>Correo</th><th>Especialidad</th><th>Acciones</th></tr></thead><tbody id="tbody-profesores"><tr><td colspan="4" style="text-align:center;padding:32px;color:var(--muted)">Cargando...</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-carreras">
+  <div class="section">
+    <div class="section-header"><h3><i class="ti ti-school" style="color:var(--brown);margin-right:8px"></i>Carreras</h3><button class="btn btn-primary btn-sm" onclick="openModal('carrera')"><i class="ti ti-plus"></i> Nueva</button></div>
+    <div class="search-bar"><input type="text" placeholder="Buscar carrera..." oninput="filterTable('tbl-carreras',this.value)"/></div>
+    <div style="overflow-x:auto"><table id="tbl-carreras"><thead><tr><th>Nombre</th><th>Código</th><th>Duración</th><th>Acciones</th></tr></thead><tbody id="tbody-carreras"><tr><td colspan="4" style="text-align:center;padding:32px;color:var(--muted)">Cargando...</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-materias">
+  <div class="section">
+    <div class="section-header"><h3><i class="ti ti-book" style="color:var(--red);margin-right:8px"></i>Materias</h3><button class="btn btn-primary btn-sm" onclick="openModal('materia')"><i class="ti ti-plus"></i> Nueva</button></div>
+    <div class="search-bar"><input type="text" placeholder="Buscar materia..." oninput="filterTable('tbl-materias',this.value)"/></div>
+    <div style="overflow-x:auto"><table id="tbl-materias"><thead><tr><th>Nombre</th><th>Créditos</th><th>Carrera</th><th>Acciones</th></tr></thead><tbody id="tbody-materias"><tr><td colspan="4" style="text-align:center;padding:32px;color:var(--muted)">Cargando...</td></tr></tbody></table></div>
+  </div>
+</div>
+
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal"><div class="modal-header"><h3 id="modal-title">Nuevo registro</h3><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div><div id="modal-body"></div></div>
+</div>
+
+<div class="notif" id="notif"><i class="ti ti-check"></i><span id="notif-msg"></span></div>
+
+<script>
+const API = 'http://127.0.0.1:8000/api';
+let data = {estudiantes:[],profesores:[],carreras:[],materias:[]};
+let editId = null, editType = null;
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nb-'+name).classList.add('active');
+  if(name!=='home') loadData(name);
+}
+
+async function apiFetch(endpoint, method='GET', body=null){
+  const opts={method,headers:{'Content-Type':'application/json'}};
+  if(body) opts.body=JSON.stringify(body);
+  const r=await fetch(API+'/'+endpoint+'/',opts);
+  if(!r.ok) throw new Error(r.status);
+  if(method==='DELETE') return null;
+  return r.json();
+}
+
+async function loadAll(){
+  const keys=['estudiantes','profesores','carreras','materias'];
+  const short=['est','prof','carr','mat'];
+  let ok=false;
+  for(let i=0;i<keys.length;i++){
+    try{
+      const d=await apiFetch(keys[i]);
+      data[keys[i]]=Array.isArray(d)?d:(d.results||[]);
+      const n=data[keys[i]].length;
+      document.getElementById('hs-'+short[i]).textContent=n;
+      document.getElementById('sc-'+short[i]).textContent=n;
+      ok=true;
+    }catch(e){
+      document.getElementById('hs-'+short[i]).textContent='?';
+      document.getElementById('sc-'+short[i]).textContent='?';
+    }
+  }
+  const st=document.getElementById('api-status');
+  st.textContent=ok?'✅ API conectada':'❌ Sin conexión';
+  st.style.color=ok?'var(--green)':'var(--red)';
+}
+
+async function loadData(type){
+  try{
+    const d=await apiFetch(type);
+    data[type]=Array.isArray(d)?d:(d.results||[]);
+    renderTable(type);
+  }catch(e){
+    document.getElementById('tbody-'+type).innerHTML=`<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--red)">❌ No se pudo conectar con la API</td></tr>`;
+  }
+}
+
+function initials(name){return (name||'?').split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?'}
+
+function renderTable(type){
+  const tbody=document.getElementById('tbody-'+type);
+  const rows=data[type];
+  if(!rows.length){tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">Sin registros</td></tr>`;return;}
+  tbody.innerHTML=rows.map(r=>{
+    const actions=`<div class="action-row"><button class="btn btn-ghost btn-sm" onclick='openEditModal("${type}",${JSON.stringify(r)})'><i class="ti ti-edit"></i></button><button class="btn btn-danger btn-sm" onclick="deleteItem('${type}',${r.id})"><i class="ti ti-trash"></i></button></div>`;
+    if(type==='estudiantes') return `<tr><td><div class="td-flex"><div class="avatar av-amber">${initials(r.nombre)}</div>${r.nombre||'—'}</div></td><td>${r.cedula||'—'}</td><td>${r.correo||r.email||'—'}</td><td><span class="badge badge-amber">${r.carrera||'—'}</span></td><td>${actions}</td></tr>`;
+    if(type==='profesores') return `<tr><td><div class="td-flex"><div class="avatar av-green">${initials(r.nombre)}</div>${r.nombre||'—'}</div></td><td>${r.correo||r.email||'—'}</td><td>${r.especialidad||'—'}</td><td>${actions}</td></tr>`;
+    if(type==='carreras') return `<tr><td><strong>${r.nombre||'—'}</strong></td><td><span class="badge badge-brown">${r.codigo||'—'}</span></td><td>${r.duracion||'—'} sem.</td><td>${actions}</td></tr>`;
+    if(type==='materias') return `<tr><td><strong>${r.nombre||'—'}</strong></td><td>${r.creditos||'—'}</td><td>${r.carrera||'—'}</td><td>${actions}</td></tr>`;
+  }).join('');
+}
+
+function filterTable(tableId,query){
+  const q=query.toLowerCase();
+  document.getElementById(tableId).querySelectorAll('tbody tr').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'});
+}
+
+const FORMS={
+  estudiante:`<div class="form-grid"><div class="form-group"><label>Nombre</label><input id="f-nombre" placeholder="Nombre completo"/></div><div class="form-group"><label>Cédula</label><input id="f-cedula" placeholder="Número de cédula"/></div><div class="form-group"><label>Correo</label><input id="f-correo" type="email" placeholder="correo@ejemplo.com"/></div><div class="form-group"><label>Carrera</label><input id="f-carrera" placeholder="Nombre de la carrera"/></div><div class="form-group full"><label>Teléfono</label><input id="f-telefono" placeholder="Número de contacto"/></div></div><div class="form-actions"><button class="btn btn-primary" onclick="saveItem('estudiantes')"><i class="ti ti-device-floppy"></i> Guardar</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>`,
+  profesor:`<div class="form-grid"><div class="form-group"><label>Nombre</label><input id="f-nombre" placeholder="Nombre completo"/></div><div class="form-group"><label>Correo</label><input id="f-correo" type="email" placeholder="correo@ejemplo.com"/></div><div class="form-group full"><label>Especialidad</label><input id="f-especialidad" placeholder="Área de especialización"/></div></div><div class="form-actions"><button class="btn btn-primary" onclick="saveItem('profesores')"><i class="ti ti-device-floppy"></i> Guardar</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>`,
+  carrera:`<div class="form-grid"><div class="form-group"><label>Nombre</label><input id="f-nombre" placeholder="Nombre de la carrera"/></div><div class="form-group"><label>Código</label><input id="f-codigo" placeholder="COD-001"/></div><div class="form-group full"><label>Duración (semestres)</label><input id="f-duracion" type="number" placeholder="8"/></div></div><div class="form-actions"><button class="btn btn-primary" onclick="saveItem('carreras')"><i class="ti ti-device-floppy"></i> Guardar</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>`,
+  materia:`<div class="form-grid"><div class="form-group"><label>Nombre</label><input id="f-nombre" placeholder="Nombre de la materia"/></div><div class="form-group"><label>Créditos</label><input id="f-creditos" type="number" placeholder="3"/></div><div class="form-group full"><label>Carrera</label><input id="f-carrera" placeholder="Nombre de la carrera"/></div></div><div class="form-actions"><button class="btn btn-primary" onclick="saveItem('materias')"><i class="ti ti-device-floppy"></i> Guardar</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>`
+};
+
+function openModal(type){
+  editId=null;editType=type;
+  document.getElementById('modal-title').textContent={estudiante:'Nuevo Estudiante',profesor:'Nuevo Profesor',carrera:'Nueva Carrera',materia:'Nueva Materia'}[type];
+  document.getElementById('modal-body').innerHTML=FORMS[type];
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function openEditModal(type,r){
+  editId=r.id;editType=type;
+  document.getElementById('modal-title').textContent='Editar registro';
+  document.getElementById('modal-body').innerHTML=FORMS[type.slice(0,-1)];
+  setTimeout(()=>{
+    if(document.getElementById('f-nombre')) document.getElementById('f-nombre').value=r.nombre||'';
+    if(document.getElementById('f-correo')) document.getElementById('f-correo').value=r.correo||r.email||'';
+    if(document.getElementById('f-cedula')) document.getElementById('f-cedula').value=r.cedula||'';
+    if(document.getElementById('f-carrera')) document.getElementById('f-carrera').value=r.carrera||'';
+    if(document.getElementById('f-telefono')) document.getElementById('f-telefono').value=r.telefono||'';
+    if(document.getElementById('f-especialidad')) document.getElementById('f-especialidad').value=r.especialidad||'';
+    if(document.getElementById('f-codigo')) document.getElementById('f-codigo').value=r.codigo||'';
+    if(document.getElementById('f-duracion')) document.getElementById('f-duracion').value=r.duracion||'';
+    if(document.getElementById('f-creditos')) document.getElementById('f-creditos').value=r.creditos||'';
+  },50);
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+function closeModalOutside(e){if(e.target.id==='modal-overlay') closeModal()}
+
+function getFormData(type){
+  const g=id=>document.getElementById(id)?.value?.trim()||undefined;
+  if(type==='estudiantes') return {nombre:g('f-nombre'),cedula:g('f-cedula'),correo:g('f-correo'),carrera:g('f-carrera'),telefono:g('f-telefono')};
+  if(type==='profesores') return {nombre:g('f-nombre'),correo:g('f-correo'),especialidad:g('f-especialidad')};
+  if(type==='carreras') return {nombre:g('f-nombre'),codigo:g('f-codigo'),duracion:g('f-duracion')};
+  if(type==='materias') return {nombre:g('f-nombre'),creditos:g('f-creditos'),carrera:g('f-carrera')};
+}
+
+async function saveItem(type){
+  try{
+    const body=getFormData(type);
+    if(editId) await apiFetch(type+'/'+editId,'PUT',body);
+    else await apiFetch(type,'POST',body);
+    closeModal();
+    showNotif(editId?'Registro actualizado':'Registro creado','success');
+    loadData(type);loadAll();
+  }catch(e){showNotif('Error al guardar','error')}
+}
+
+async function deleteItem(type,id){
+  if(!confirm('¿Eliminar este registro?')) return;
+  try{
+    await apiFetch(type+'/'+id,'DELETE');
+    showNotif('Registro eliminado','success');
+    loadData(type);loadAll();
+  }catch(e){showNotif('Error al eliminar','error')}
+}
+
+function showNotif(msg,type){
+  const n=document.getElementById('notif');
+  document.getElementById('notif-msg').textContent=msg;
+  n.className='notif '+type;
+  setTimeout(()=>{n.style.display='none';n.className='notif'},3000);
+}
+
+loadAll();
+</script>
+</body>
+</html>
